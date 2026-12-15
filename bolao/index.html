@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bolão da Mega da Virada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --ink:#14201d; --muted:#5c6b67; --line:#dbe3e0;
+  --accent:#0f6b5c; --accent-soft:#dff0ec; --hit:#f2b632; --hit-ink:#3a2a00; --btn-ink:#ffffff; --danger:#b3261e;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif; --font-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1614; --surface:#16211e; --ink:#e7efec; --muted:#93a39e; --line:#27362f;
+  --accent:#4fc2ac; --accent-soft:#17342e; --btn-ink:#0e1614; --danger:#ff8a80; color-scheme:dark;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body)}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile .lab{color:var(--muted);font-size:.85rem}
+.tile .val{font-size:1.5rem;font-weight:600;margin-top:2px}
+.bar{height:12px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s}
+.barlab{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:6px}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right}
+tfoot td{font-weight:600;border-bottom:0}
+ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.prob{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-top:6px}
+input,button{font:inherit}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date]{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:.85rem;color:var(--muted)}
+.btn{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--btn-ink);font-weight:500;cursor:pointer}
+.btn.sec{background:transparent;color:var(--accent)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:.85rem}
+input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--danger);margin-top:8px}
+.ok{color:var(--accent);margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row .field{margin:0;flex:1 1 140px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.draw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.draw input{width:64px;text-align:center;font:600 1rem var(--font-num)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.g{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.g .id{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+.g .n{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.g .n span{font:600 .9rem var(--font-num);padding:2px 5px;border-radius:5px}
+.g .n span.hit{background:var(--hit);color:var(--hit-ink)}
+.g.win{border-color:var(--hit);box-shadow:0 0 0 1px var(--hit)}
+.tag{font-weight:600;color:var(--hit-ink);background:var(--hit);border-radius:4px;padding:0 5px}
+.vsm{width:110px!important;padding:6px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap" id="loginView">
+  <header>
+    <h1>Bolão da Mega da Virada 2026</h1>
+    <p class="sub">Acesso exclusivo para quem participa do bolão.</p>
+  </header>
+  <section class="card" style="max-width:420px">
+    <h2>Entrar</h2>
+    <form id="loginForm">
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Entrar</button>
+      <div id="loginMsg" class="err" role="alert"></div>
+    </form>
+    <p class="sub" style="margin-top:14px">Ainda não tem acesso? Fale com o Oscar pelo WhatsApp depois de fazer o Pix.</p>
+  </section>
+</main>
+
+<main class="wrap hidden" id="semAcesso">
+  <header><h1>Acesso ainda não liberado</h1>
+  <p class="sub">Seu login existe, mas o pagamento ainda não foi confirmado. Fale com o Oscar pelo WhatsApp.</p></header>
+  <div><button class="btn sec" id="sair0" type="button">Sair</button></div>
+</main>
+
+<main class="wrap hidden" id="appView">
+  <header class="top">
+    <div>
+      <h1>Bolão da Mega da Virada 2026</h1>
+      <p class="sub">166 jogos de 6 números, R$ 6,00 cada. Organizado por Oscar.</p>
+    </div>
+    <button class="btn sec small" id="sair" type="button">Sair</button>
+  </header>
+
+  <section aria-label="Resumo">
+    <div class="tiles">
+      <div class="card tile"><div class="lab">Total das apostas</div><div class="val num" id="tTotal"></div></div>
+      <div class="card tile"><div class="lab">Já arrecadado</div><div class="val num" id="tPago"></div></div>
+      <div class="card tile"><div class="lab">Falta arrecadar</div><div class="val num" id="tFalta"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
+      <div class="barlab"><span id="barPct"></span><span id="barMeta"></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Quem já pagou</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Participante</th><th class="r">Valor</th><th class="r">Participação</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td>Total</td><td class="r num" id="fVal"></td><td class="r num" id="fPct"></td></tr></tfoot>
+    </table>
+    </div>
+    <p class="sub" style="margin-top:10px">A participação é o valor pago dividido pelo total das apostas.</p>
+  </section>
+
+  <section class="card hidden" id="adminCard">
+    <h2>Painel do Oscar</h2>
+    <form id="addForm" class="row">
+      <div class="field"><label for="aNome">Nome ou casal</label><input id="aNome" type="text" required></div>
+      <div class="field"><label for="aValor">Valor (R$)</label><input id="aValor" type="number" min="1" step="0.01" required></div>
+      <div class="field"><label for="aData">Data do Pix</label><input id="aData" type="date"></div>
+      <button class="btn" type="submit">Registrar pagamento</button>
+    </form>
+    <div id="adminMsg" role="status"></div>
+    <div style="overflow-x:auto;margin-top:12px">
+      <table>
+        <thead><tr><th>Nome</th><th class="r">Valor (R$)</th><th></th></tr></thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Como funciona</h2>
+    <ul class="rules">
+      <li>Os 166 jogos serão apostados em uma lotérica, no CPF do Oscar. Os números foram gerados por programa, sem nenhum par de jogos com 5 números iguais.</li>
+      <li>Cada pessoa ou casal entra com o valor que quiser, até fechar R$ 996,00.</li>
+      <li>Se houver prêmio, o valor líquido (já sem imposto) é repassado por Pix, proporcionalmente à participação de cada um.</li>
+      <li>Na Mega da Virada o prêmio da sena não acumula: se ninguém acertar, ele é dividido entre quem acertou a quina.</li>
+    </ul>
+    <h2 style="margin-top:20px">Chance de ganhar com os 166 jogos</h2>
+    <div class="prob">
+      <b style="font-weight:500">Sena (prêmio principal)</b><span class="num">cerca de 1 em 300 mil</span>
+      <b style="font-weight:500">Quina ou mais</b><span class="num">cerca de 1 em 930</span>
+      <b style="font-weight:500">Quadra ou mais</b><span class="num">cerca de 1 em 14</span>
+    </div>
+    <p class="sub" style="margin-top:10px">A quadra paga pouco, em geral menos do que foi apostado. O mais provável é não ganhar nada: participe só com um valor que não faça falta.</p>
+  </section>
+
+  <section class="card">
+    <h2>Conferir o resultado</h2>
+    <p class="sub" style="margin:0 0 12px">Depois do sorteio, digite as 6 dezenas sorteadas. Os acertos aparecem destacados na lista de jogos.</p>
+    <div class="draw" id="draw"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="go" type="button">Conferir</button>
+      <button class="btn sec" id="clr" type="button">Limpar</button>
+    </div>
+    <div id="result" style="margin-top:12px;font-weight:500" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Os 166 jogos</h2>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary style="cursor:pointer;font-weight:500">Alterar minha senha</summary>
+      <form id="pwForm" style="margin-top:12px;max-width:320px">
+        <div class="field"><label for="novaSenha">Nova senha (mínimo 8 caracteres)</label><input id="novaSenha" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">Salvar nova senha</button>
+        <div id="pwMsg" role="status"></div>
+      </form>
+    </details>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL = "https://mxiiouceqlsovwhuwrhc.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14aWlvdWNlcWxzb3Z3aHV3cmhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDk0NzcsImV4cCI6MjEwNzk4NTQ3N30.r3ItOFh-ja_9beCdoV68d3Q4t542RzILoSJFlJH-3kY";
+const sb = supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true,autoRefreshToken:true}});
+
+const $ = id => document.getElementById(id);
+const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct = v => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+const pad = n => String(n).padStart(2,"0");
+let JOGOS = [], TOTAL = 996, loading = false;
+
+function show(view){
+  ["loginView","semAcesso","appView"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginMsg").textContent = "";
+  const {error} = await sb.auth.signInWithPassword({email:$("email").value.trim(), password:$("senha").value});
+  if(error){ $("loginMsg").textContent = "E-mail ou senha incorretos."; }
+  $("senha").value = "";
+});
+async function sair(){ await sb.auth.signOut(); }
+$("sair").onclick = sair; $("sair0").onclick = sair;
+
+async function carregar(){
+  if(loading) return; loading = true;
+  try{
+    const cfg = await sb.from("bolao_config").select("total").maybeSingle();
+    if(cfg.error || !cfg.data){ show("semAcesso"); return; }
+    TOTAL = Number(cfg.data.total);
+    const [p, j, a] = await Promise.all([
+      sb.from("bolao_participantes").select("id,nome,valor,pago_em,created_at").order("pago_em",{ascending:true,nullsFirst:false}).order("created_at"),
+      sb.from("bolao_jogos").select("id,dezenas").order("id"),
+      sb.rpc("bolao_is_admin")
+    ]);
+    JOGOS = (j.data||[]).map(x=>x.dezenas);
+    const isAdmin = a.data === true;
+    renderResumo(p.data||[]);
+    renderAdmin(p.data||[], isAdmin);
+    renderJogos(null);
+    show("appView");
+  } finally { loading = false; }
+}
+
+function renderResumo(parts){
+  const pagos = parts.filter(x=>Number(x.valor)>0);
+  const soma = pagos.reduce((s,x)=>s+Number(x.valor),0);
+  $("tTotal").textContent = brl(TOTAL);
+  $("tPago").textContent = brl(soma);
+  $("tFalta").textContent = brl(Math.max(TOTAL-soma,0));
+  const p = Math.min(soma/TOTAL*100,100);
+  $("barFill").style.width = p+"%";
+  $("bar").setAttribute("aria-valuenow", p.toFixed(1));
+  $("barPct").textContent = pct(p)+" arrecadado";
+  $("barMeta").textContent = "meta: "+brl(TOTAL);
+  const rows = $("rows"); rows.innerHTML = "";
+  if(!pagos.length){ const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=3; td.textContent="Nenhum pagamento confirmado ainda."; tr.appendChild(td); rows.appendChild(tr); }
+  pagos.forEach(x=>{
+    const tr=document.createElement("tr");
+    [x.nome, brl(x.valor), pct(Number(x.valor)/TOTAL*100)].forEach((t,i)=>{
+      const td=document.createElement("td"); td.textContent=t; if(i>0) td.className="r num"; tr.appendChild(td);
+    });
+    rows.appendChild(tr);
+  });
+  $("fVal").textContent = brl(soma);
+  $("fPct").textContent = pct(soma/TOTAL*100);
+}
+
+function renderAdmin(parts, isAdmin){
+  $("adminCard").classList.toggle("hidden", !isAdmin);
+  if(!isAdmin) return;
+  if(!$("aData").value) $("aData").value = new Date().toISOString().slice(0,10);
+  const body = $("adminRows"); body.innerHTML = "";
+  parts.forEach(x=>{
+    const tr=document.createElement("tr");
+    const t1=document.createElement("td"); t1.textContent=x.nome; tr.appendChild(t1);
+    const t2=document.createElement("td"); t2.className="r";
+    const inp=document.createElement("input"); inp.type="number"; inp.min="0"; inp.step="0.01"; inp.value=x.valor; inp.className="vsm num"; inp.setAttribute("aria-label","Valor de "+x.nome);
+    t2.appendChild(inp); tr.appendChild(t2);
+    const t3=document.createElement("td"); t3.className="r";
+    const sv=document.createElement("button"); sv.type="button"; sv.className="btn small"; sv.textContent="Salvar";
+    sv.onclick=async()=>{ const v=Number(inp.value); if(!(v>=0)) return;
+      const r=await sb.from("bolao_participantes").update({valor:v}).eq("id",x.id);
+      msg(r.error?"Não foi possível salvar.":"Valor de "+x.nome+" atualizado.", !!r.error); carregar(); };
+    const del=document.createElement("button"); del.type="button"; del.className="btn small danger"; del.style.marginLeft="6px"; del.textContent="Apagar";
+    del.onclick=async()=>{ if(!confirm("Apagar "+x.nome+" da lista?")) return;
+      const r=await sb.from("bolao_participantes").delete().eq("id",x.id);
+      msg(r.error?"Não foi possível apagar.":x.nome+" removido.", !!r.error); carregar(); };
+    t3.appendChild(sv); t3.appendChild(del); tr.appendChild(t3);
+    body.appendChild(tr);
+  });
+}
+function msg(t, bad){ const m=$("adminMsg"); m.textContent=t; m.className=bad?"err":"ok"; }
+$("addForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const nome=$("aNome").value.trim(), valor=Number($("aValor").value), data=$("aData").value||null;
+  if(!nome||!(valor>0)) return;
+  const r=await sb.from("bolao_participantes").insert({nome,valor,pago_em:data});
+  if(r.error){ msg("Não foi possível registrar.", true); return; }
+  msg("Pagamento de "+nome+" registrado.", false);
+  $("aNome").value=""; $("aValor").value="";
+  carregar();
+});
+
+const gamesEl = $("games");
+function renderJogos(draw){
+  gamesEl.innerHTML = "";
+  JOGOS.forEach((g,i)=>{
+    const hits = draw ? g.filter(n=>draw.includes(n)).length : 0;
+    const d=document.createElement("div"); d.className="g"+(draw&&hits>=4?" win":"");
+    const id=document.createElement("div"); id.className="id";
+    const s1=document.createElement("span"); s1.textContent="Jogo "+pad(i+1); id.appendChild(s1);
+    const label = hits===6?"Sena":hits===5?"Quina":hits===4?"Quadra":"";
+    if(label){ const s2=document.createElement("span"); s2.className="tag"; s2.textContent=label; id.appendChild(s2); }
+    const box=document.createElement("div"); box.className="n";
+    g.forEach(n=>{ const s=document.createElement("span"); s.textContent=pad(n); if(draw&&draw.includes(n)) s.className="hit"; box.appendChild(s); });
+    d.appendChild(id); d.appendChild(box); gamesEl.appendChild(d);
+  });
+}
+const drawEl=$("draw");
+for(let i=0;i<6;i++){ const inp=document.createElement("input"); inp.type="number"; inp.min=1; inp.max=60; inp.inputMode="numeric"; inp.setAttribute("aria-label","Dezena sorteada "+(i+1)); drawEl.appendChild(inp); }
+const out=$("result");
+$("go").onclick=()=>{
+  const vals=[...drawEl.children].map(i=>parseInt(i.value,10));
+  const ok=vals.every(v=>v>=1&&v<=60)&&new Set(vals).size===6;
+  if(!ok){ out.className="err"; out.textContent="Digite 6 números diferentes, de 1 a 60."; return; }
+  renderJogos(vals);
+  const c={4:0,5:0,6:0};
+  JOGOS.forEach(g=>{ const h=g.filter(n=>vals.includes(n)).length; if(h>=4) c[h]++; });
+  out.className="";
+  out.textContent=(c[6]+c[5]+c[4]===0)?"Nenhum jogo fez quadra ou mais.":"Sena: "+c[6]+" · Quina: "+c[5]+" · Quadra: "+c[4];
+  gamesEl.scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("clr").onclick=()=>{ [...drawEl.children].forEach(i=>i.value=""); out.textContent=""; renderJogos(null); };
+
+$("pwForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const m=$("pwMsg");
+  const {error}=await sb.auth.updateUser({password:$("novaSenha").value});
+  m.className=error?"err":"ok"; m.textContent=error?"Não foi possível alterar a senha. Use ao menos 8 caracteres.":"Senha alterada.";
+  if(!error) $("novaSenha").value="";
+});
+
+sb.auth.onAuthStateChange((event, session)=>{
+  if(session){ setTimeout(carregar,0); } else { JOGOS=[]; show("loginView"); }
+});
+sb.auth.getSession().then(({data})=>{ if(!data.session) show("loginView"); });
+</script>
+</body>
+</html>

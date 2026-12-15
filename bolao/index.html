@@ -4,103 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bolão da Mega da Virada</title>
+<meta name="theme-color" content="#07142b">
+<title>Bolão da Mega da Virada 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f5; --surface:#ffffff; --ink:#14201d; --muted:#5c6b67; --line:#dbe3e0;
-  --accent:#0f6b5c; --accent-soft:#dff0ec; --hit:#f2b632; --hit-ink:#3a2a00; --btn-ink:#ffffff; --danger:#b3261e;
-  --font-body:"IBM Plex Sans",system-ui,sans-serif; --font-num:"IBM Plex Mono",ui-monospace,monospace;
+  --ink:#f6efe0; --muted:#b8c3d6; --line:rgba(255,255,255,.16);
+  --card:rgba(255,255,255,.07); --field:rgba(255,255,255,.09);
+  --gold:#f7c948; --gold2:#e9a21a; --gold-ink:#2b1d00;
+  --green:#5fd6a0; --danger:#ffa39a;
+  --font-body:"Nunito",system-ui,sans-serif; --font-head:"Fraunces",Georgia,serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0e1614; --surface:#16211e; --ink:#e7efec; --muted:#93a39e; --line:#27362f;
-  --accent:#4fc2ac; --accent-soft:#17342e; --btn-ink:#0e1614; --danger:#ff8a80; color-scheme:dark;}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body)}
-.wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
-h1{font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
-h2{font-size:1.15rem;margin:0 0 12px;text-wrap:balance}
-.sub{color:var(--muted);margin:4px 0 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+html{background:#07142b}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--font-body);min-height:100vh;
+  background:
+    radial-gradient(1000px 520px at 85% -8%, rgba(56,104,180,.55), transparent 62%),
+    radial-gradient(800px 480px at -5% 105%, rgba(140,60,150,.38), transparent 60%),
+    linear-gradient(#07142b,#0b1d38);
+  background-attachment:fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--font-head);text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.1;margin:0;font-weight:700;
+  background:linear-gradient(180deg,#fff3c4,#f7c948 70%,#e9a21a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.3rem;margin:0 0 12px;font-weight:600;color:#fff3c4}
+.kicker{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin:0 0 6px}
+.sub{color:var(--muted);margin:6px 0 0}
+.hello{font-size:1.15rem;margin:10px 0 0;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.num{font-variant-numeric:tabular-nums}
 .hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+
+/* contagem regressiva */
+.cdbox{display:flex;flex-direction:column;gap:8px}
+.cdlab{font-weight:700;color:var(--muted);font-size:.9rem}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
+.cd>div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.cd b{display:block;font:800 1.7rem/1.1 var(--font-body);font-variant-numeric:tabular-nums;color:var(--gold)}
+.cd span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cdfim{font:700 1.6rem var(--font-head);color:var(--gold)}
+
+/* resumo */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile .lab{color:var(--muted);font-size:.85rem}
-.tile .val{font-size:1.5rem;font-weight:600;margin-top:2px}
-.bar{height:12px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s}
-.barlab{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:6px}
-@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.tile .lab{color:var(--muted);font-size:.88rem;font-weight:600}
+.tile .val{font-size:1.65rem;font-weight:800;margin-top:2px}
+.mine{border-color:rgba(247,201,72,.55);background:linear-gradient(135deg,rgba(247,201,72,.17),rgba(247,201,72,.05))}
+.mine .big{font:800 2rem/1.1 var(--font-body);color:var(--gold)}
+.bar{height:16px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#e9a21a,#f7c948,#fff0a8);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);border-radius:99px;box-shadow:0 0 14px rgba(247,201,72,.6)}
+.barlab{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:8px}
+.barmsg{margin:10px 0 0;font-weight:700;color:#fff3c4}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.top{flex-direction:column}}
+
+/* tabela */
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-th{font-size:.8rem;color:var(--muted);font-weight:500}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 td.r,th.r{text-align:right}
-tfoot td{font-weight:600;border-bottom:0}
-ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.prob{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-top:6px}
+tfoot td{font-weight:800;border-bottom:0;color:var(--gold)}
+.who{display:flex;align-items:center;gap:10px;font-weight:700}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:var(--gold-ink);background:linear-gradient(135deg,#ffe48a,#e9a21a)}
+
+ul.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.rules li{display:flex;gap:12px;align-items:flex-start}
+ul.rules .ic{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(247,201,72,.18);display:grid;place-items:center}
+.prob{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin-top:6px}
+.prob b{font-weight:700}
+.prob span{color:var(--gold);font-weight:800}
+
+/* formularios */
 input,button{font:inherit}
-input[type=text],input[type=email],input[type=password],input[type=number],input[type=date]{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
-.field label{font-size:.85rem;color:var(--muted)}
-.btn{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--btn-ink);font-weight:500;cursor:pointer}
-.btn.sec{background:transparent;color:var(--accent)}
-.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
-.btn.small{padding:6px 10px;font-size:.85rem}
-input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.err{color:var(--danger);margin-top:8px}
-.ok{color:var(--accent);margin-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date]{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);width:100%}
+input::placeholder{color:#8794ab}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font-size:.88rem;color:var(--muted);font-weight:700}
+.btn{padding:12px 20px;border-radius:99px;border:0;background:linear-gradient(180deg,#ffe07a,#e9a21a);color:var(--gold-ink);font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(233,162,26,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.btn.danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger);box-shadow:none}
+.btn.small{padding:7px 14px;font-size:.88rem}
+input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.err{color:var(--danger);margin-top:8px;font-weight:600}
+.ok{color:var(--green);margin-top:8px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .row .field{margin:0;flex:1 1 140px}
-.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.draw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.draw input{width:64px;text-align:center;font:600 1rem var(--font-num)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.g{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
-.g .id{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
-.g .n{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.g .n span{font:600 .9rem var(--font-num);padding:2px 5px;border-radius:5px}
-.g .n span.hit{background:var(--hit);color:var(--hit-ink)}
-.g.win{border-color:var(--hit);box-shadow:0 0 0 1px var(--hit)}
-.tag{font-weight:600;color:var(--hit-ink);background:var(--hit);border-radius:4px;padding:0 5px}
-.vsm{width:110px!important;padding:6px!important}
+.vsm{width:110px!important;padding:8px!important}
+.draw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.draw input{width:62px;height:62px;border-radius:50%;text-align:center;font:800 1.2rem var(--font-body);padding:0}
+.login{max-width:440px}
+
+/* bolinhas */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.g{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(0,0,0,.22)}
+.g .id{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:700}
+.g .n{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.g .n span{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font:800 .88rem var(--font-body);
+  color:#3a2a00;background:radial-gradient(circle at 32% 28%,#fffdf2,#f7d56c 58%,#d9a21e);box-shadow:inset 0 -2px 3px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.35)}
+.g .n span.hit{color:#00321d;background:radial-gradient(circle at 32% 28%,#eafff4,#5fd6a0 58%,#1fa56c);box-shadow:0 0 12px rgba(95,214,160,.85),inset 0 -2px 3px rgba(0,0,0,.18)}
+.g.win{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 18px rgba(95,214,160,.3)}
+.tag{font-weight:800;color:#00321d;background:var(--green);border-radius:99px;padding:0 9px}
+.foot{text-align:center;color:var(--muted);font-size:.95rem}
+.foot b{display:block;font:600 1.2rem var(--font-head);color:#fff3c4;margin-bottom:4px}
+details summary{cursor:pointer;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <main class="wrap" id="loginView">
   <header>
-    <h1>Bolão da Mega da Virada 2026</h1>
-    <p class="sub">Acesso exclusivo para quem participa do bolão.</p>
+    <p class="kicker">🍀 Mega da Virada 2026</p>
+    <h1>Bolão da Virada</h1>
+    <p class="sub">Um bolão entre amigos e família, feito com carinho. Que a sorte esteja do nosso lado!</p>
   </header>
-  <section class="card" style="max-width:420px">
-    <h2>Entrar</h2>
+  <div class="cdbox"><div class="cdlab">Faltam para a virada</div><div class="cd"></div></div>
+  <section class="card login">
+    <h2>Bem-vindo(a)! 🥂</h2>
     <form id="loginForm">
-      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
-      <button class="btn" type="submit">Entrar</button>
+      <div class="field"><label for="email">Seu e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="senha">Sua senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Entrar no bolão</button>
       <div id="loginMsg" class="err" role="alert"></div>
     </form>
-    <p class="sub" style="margin-top:14px">Ainda não tem acesso? Fale com o Oscar pelo WhatsApp depois de fazer o Pix.</p>
+    <p class="sub" style="margin-top:14px">Ainda não tem acesso? Faça o Pix e fale com o Oscar pelo WhatsApp, que ele libera o seu login rapidinho.</p>
   </section>
 </main>
 
 <main class="wrap hidden" id="semAcesso">
-  <header><h1>Acesso ainda não liberado</h1>
-  <p class="sub">Seu login existe, mas o pagamento ainda não foi confirmado. Fale com o Oscar pelo WhatsApp.</p></header>
+  <header>
+    <p class="kicker">🍀 Mega da Virada 2026</p>
+    <h1>Quase lá!</h1>
+    <p class="sub">Seu login existe, mas o pagamento ainda não foi confirmado. Fale com o Oscar pelo WhatsApp e já já você entra no bolão.</p>
+  </header>
   <div><button class="btn sec" id="sair0" type="button">Sair</button></div>
 </main>
 
 <main class="wrap hidden" id="appView">
   <header class="top">
     <div>
-      <h1>Bolão da Mega da Virada 2026</h1>
-      <p class="sub">166 jogos de 6 números, R$ 6,00 cada. Organizado por Oscar.</p>
+      <p class="kicker">🍀 Mega da Virada 2026</p>
+      <h1>Bolão da Virada</h1>
+      <p class="hello" id="hello"></p>
+      <p class="sub">166 jogos de 6 números, R$ 6,00 cada, organizados pelo Oscar.</p>
     </div>
     <button class="btn sec small" id="sair" type="button">Sair</button>
   </header>
+
+  <div class="cdbox"><div class="cdlab">Faltam para a virada</div><div class="cd"></div></div>
+
+  <section class="card mine hidden" id="mine" aria-label="Sua participação">
+    <div class="lab" style="color:var(--muted);font-weight:700">Sua participação no bolão</div>
+    <div class="big num" id="mineVal"></div>
+    <p class="sub" id="minePct" style="margin-top:4px"></p>
+  </section>
 
   <section aria-label="Resumo">
     <div class="tiles">
@@ -111,11 +174,12 @@ input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid v
     <div class="card" style="margin-top:12px">
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
       <div class="barlab"><span id="barPct"></span><span id="barMeta"></span></div>
+      <p class="barmsg" id="barMsg"></p>
     </div>
   </section>
 
   <section class="card">
-    <h2>Quem já pagou</h2>
+    <h2>Quem está no bolão</h2>
     <div style="overflow-x:auto">
     <table>
       <thead><tr><th>Participante</th><th class="r">Valor</th><th class="r">Participação</th></tr></thead>
@@ -146,29 +210,29 @@ input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid v
   <section class="card">
     <h2>Como funciona</h2>
     <ul class="rules">
-      <li>Os 166 jogos serão apostados em uma lotérica, no CPF do Oscar. Os números foram gerados por programa, sem nenhum par de jogos com 5 números iguais.</li>
-      <li>Cada pessoa ou casal entra com o valor que quiser, até fechar R$ 996,00.</li>
-      <li>Se houver prêmio, o valor líquido (já sem imposto) é repassado por Pix, proporcionalmente à participação de cada um.</li>
-      <li>Na Mega da Virada o prêmio da sena não acumula: se ninguém acertar, ele é dividido entre quem acertou a quina.</li>
+      <li><span class="ic">🎟️</span><span>Os 166 jogos serão apostados em uma lotérica, no CPF do Oscar. Os números foram gerados por programa, sem nenhum par de jogos com 5 números iguais, para espalhar bem as chances.</span></li>
+      <li><span class="ic">🤝</span><span>Cada pessoa ou casal entra com o valor que quiser, até fechar R$ 996,00.</span></li>
+      <li><span class="ic">💸</span><span>Se houver prêmio, o valor líquido (já sem imposto) é repassado por Pix, na proporção da participação de cada um.</span></li>
+      <li><span class="ic">🏆</span><span>Na Mega da Virada o prêmio da sena não acumula: se ninguém acertar, ele é dividido entre quem acertou a quina.</span></li>
     </ul>
-    <h2 style="margin-top:20px">Chance de ganhar com os 166 jogos</h2>
+    <h2 style="margin-top:22px">Nossas chances com os 166 jogos</h2>
     <div class="prob">
-      <b style="font-weight:500">Sena (prêmio principal)</b><span class="num">cerca de 1 em 300 mil</span>
-      <b style="font-weight:500">Quina ou mais</b><span class="num">cerca de 1 em 930</span>
-      <b style="font-weight:500">Quadra ou mais</b><span class="num">cerca de 1 em 14</span>
+      <b>Sena (prêmio principal)</b><span class="num">cerca de 1 em 300 mil</span>
+      <b>Quina ou mais</b><span class="num">cerca de 1 em 930</span>
+      <b>Quadra ou mais</b><span class="num">cerca de 1 em 14</span>
     </div>
-    <p class="sub" style="margin-top:10px">A quadra paga pouco, em geral menos do que foi apostado. O mais provável é não ganhar nada: participe só com um valor que não faça falta.</p>
+    <p class="sub" style="margin-top:10px">Sendo sincero: a quadra paga pouco, em geral menos do que foi apostado, e o mais provável é não ganhar nada. Por isso, participe só com um valor que não faça falta. A graça é torcer juntos!</p>
   </section>
 
   <section class="card">
-    <h2>Conferir o resultado</h2>
-    <p class="sub" style="margin:0 0 12px">Depois do sorteio, digite as 6 dezenas sorteadas. Os acertos aparecem destacados na lista de jogos.</p>
+    <h2>Conferir o resultado 🎉</h2>
+    <p class="sub" style="margin:0 0 14px">Depois do sorteio, digite as 6 dezenas sorteadas. Os acertos acendem na lista de jogos.</p>
     <div class="draw" id="draw"></div>
-    <div style="display:flex;gap:8px;margin-top:12px">
+    <div style="display:flex;gap:10px;margin-top:14px">
       <button class="btn" id="go" type="button">Conferir</button>
       <button class="btn sec" id="clr" type="button">Limpar</button>
     </div>
-    <div id="result" style="margin-top:12px;font-weight:500" aria-live="polite"></div>
+    <div id="result" style="margin-top:12px;font-weight:700" aria-live="polite"></div>
   </section>
 
   <section class="card">
@@ -178,14 +242,16 @@ input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid v
 
   <section class="card">
     <details>
-      <summary style="cursor:pointer;font-weight:500">Alterar minha senha</summary>
-      <form id="pwForm" style="margin-top:12px;max-width:320px">
+      <summary>Alterar minha senha</summary>
+      <form id="pwForm" style="margin-top:12px;max-width:340px">
         <div class="field"><label for="novaSenha">Nova senha (mínimo 8 caracteres)</label><input id="novaSenha" type="password" minlength="8" autocomplete="new-password" required></div>
         <button class="btn" type="submit">Salvar nova senha</button>
         <div id="pwMsg" role="status"></div>
       </form>
     </details>
   </section>
+
+  <footer class="foot"><b>Boa sorte a todos! 🍀</b>Que a virada traga muita alegria, saúde e uma boa notícia da lotérica. Feliz 2027! 🥂<br>— Oscar</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -198,8 +264,64 @@ const $ = id => document.getElementById(id);
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const pct = v => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const pad = n => String(n).padStart(2,"0");
-let JOGOS = [], TOTAL = 996, loading = false;
+let JOGOS = [], TOTAL = 996, loading = false, celebrou = false;
 
+/* ---------- fogos de artificio ---------- */
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = $("fx"), ctx = cv.getContext("2d");
+let W = 0, H = 0, parts = [];
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener("resize", resize); resize();
+const CORES = ["#f7c948","#ffe48a","#ff7b7b","#5fd6a0","#7cc4ff","#ff9ff3","#ffffff"];
+function burst(x, y, n){
+  if(reduced) return;
+  const base = CORES[Math.floor(Math.random()*CORES.length)];
+  for(let i=0;i<(n||70);i++){
+    const a = Math.random()*Math.PI*2, s = 0.8+Math.random()*4.4;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:.007+Math.random()*.01,
+      c: Math.random()<.35 ? CORES[Math.floor(Math.random()*CORES.length)] : base, r:1.2+Math.random()*1.8});
+  }
+}
+function frame(){
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation = "lighter";
+  for(let i=parts.length-1;i>=0;i--){
+    const p = parts[i];
+    p.vy += .045; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if(p.life <= 0){ parts.splice(i,1); continue; }
+    ctx.globalAlpha = Math.max(p.life,0); ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+if(!reduced){
+  requestAnimationFrame(frame);
+  setInterval(()=>{ if(!document.hidden) burst(W*(.12+Math.random()*.76), H*(.08+Math.random()*.35), 60); }, 2200);
+  setTimeout(()=>burst(W*.5, H*.25, 90), 400);
+}
+function celebrar(vezes){
+  for(let i=0;i<vezes;i++) setTimeout(()=>burst(W*(.2+Math.random()*.6), H*(.12+Math.random()*.3), 110), i*350);
+}
+
+/* ---------- contagem regressiva ---------- */
+const ALVO = new Date("2027-01-01T00:00:00-03:00");
+document.querySelectorAll(".cd").forEach(el=>{
+  el.innerHTML = '<div><b data-u="d">0</b><span>dias</span></div><div><b data-u="h">0</b><span>horas</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>seg</span></div>';
+});
+function tick(){
+  const t = ALVO - Date.now();
+  document.querySelectorAll(".cdbox").forEach(box=>{
+    const cd = box.querySelector(".cd"), lab = box.querySelector(".cdlab");
+    if(t <= 0){ lab.textContent = ""; cd.className = "cdfim"; cd.textContent = "Feliz 2027! 🎉"; return; }
+    const v = {d:Math.floor(t/864e5), h:Math.floor(t/36e5)%24, m:Math.floor(t/6e4)%60, s:Math.floor(t/1e3)%60};
+    for(const k in v){ const b = cd.querySelector('[data-u="'+k+'"]'); if(b) b.textContent = k==="d" ? v[k] : pad(v[k]); }
+  });
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- app ---------- */
 function show(view){
   ["loginView","semAcesso","appView"].forEach(v => $(v).classList.toggle("hidden", v !== view));
 }
@@ -208,10 +330,10 @@ $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   $("loginMsg").textContent = "";
   const {error} = await sb.auth.signInWithPassword({email:$("email").value.trim(), password:$("senha").value});
-  if(error){ $("loginMsg").textContent = "E-mail ou senha incorretos."; }
+  if(error){ $("loginMsg").textContent = "E-mail ou senha incorretos. Confira e tente de novo."; }
   $("senha").value = "";
 });
-async function sair(){ await sb.auth.signOut(); }
+async function sair(){ celebrou = false; await sb.auth.signOut(); }
 $("sair").onclick = sair; $("sair0").onclick = sair;
 
 async function carregar(){
@@ -220,23 +342,39 @@ async function carregar(){
     const cfg = await sb.from("bolao_config").select("total").maybeSingle();
     if(cfg.error || !cfg.data){ show("semAcesso"); return; }
     TOTAL = Number(cfg.data.total);
-    const [p, j, a] = await Promise.all([
-      sb.from("bolao_participantes").select("id,nome,valor,pago_em,created_at").order("pago_em",{ascending:true,nullsFirst:false}).order("created_at"),
+    const [p, j, a, s] = await Promise.all([
+      sb.from("bolao_participantes").select("id,user_id,nome,valor,pago_em,created_at").order("pago_em",{ascending:true,nullsFirst:false}).order("created_at"),
       sb.from("bolao_jogos").select("id,dezenas").order("id"),
-      sb.rpc("bolao_is_admin")
+      sb.rpc("bolao_is_admin"),
+      sb.auth.getSession()
     ]);
     JOGOS = (j.data||[]).map(x=>x.dezenas);
     const isAdmin = a.data === true;
-    renderResumo(p.data||[]);
-    renderAdmin(p.data||[], isAdmin);
+    const uid = s.data && s.data.session ? s.data.session.user.id : null;
+    const partes = p.data||[];
+    renderResumo(partes, uid);
+    renderAdmin(partes, isAdmin);
     renderJogos(null);
     show("appView");
+    if(!celebrou){ celebrou = true; celebrar(3); }
   } finally { loading = false; }
 }
 
-function renderResumo(parts){
+function iniciais(nome){
+  const w = String(nome).trim().split(/\s+/).filter(Boolean);
+  return ((w[0]||"?")[0] + (w.length>1 ? w[w.length-1][0] : "")).toUpperCase();
+}
+
+function renderResumo(parts, uid){
   const pagos = parts.filter(x=>Number(x.valor)>0);
   const soma = pagos.reduce((s,x)=>s+Number(x.valor),0);
+  const eu = pagos.find(x=>uid && x.user_id===uid);
+  $("hello").textContent = eu ? "Olá, "+eu.nome+"! Que bom ter você no nosso bolão. 🍀" : "Olá! Que bom ter você no nosso bolão. 🍀";
+  $("mine").classList.toggle("hidden", !eu);
+  if(eu){
+    $("mineVal").textContent = brl(eu.valor);
+    $("minePct").textContent = "Você tem "+pct(Number(eu.valor)/TOTAL*100)+" de qualquer prêmio do bolão. Boa sorte!";
+  }
   $("tTotal").textContent = brl(TOTAL);
   $("tPago").textContent = brl(soma);
   $("tFalta").textContent = brl(Math.max(TOTAL-soma,0));
@@ -245,12 +383,17 @@ function renderResumo(parts){
   $("bar").setAttribute("aria-valuenow", p.toFixed(1));
   $("barPct").textContent = pct(p)+" arrecadado";
   $("barMeta").textContent = "meta: "+brl(TOTAL);
+  $("barMsg").textContent = soma>=TOTAL ? "Meta batida! Todos os 166 jogos garantidos. 🎉" : "Cada participação ajuda a fechar os 166 jogos. Vamos juntos!";
   const rows = $("rows"); rows.innerHTML = "";
   if(!pagos.length){ const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=3; td.textContent="Nenhum pagamento confirmado ainda."; tr.appendChild(td); rows.appendChild(tr); }
   pagos.forEach(x=>{
     const tr=document.createElement("tr");
-    [x.nome, brl(x.valor), pct(Number(x.valor)/TOTAL*100)].forEach((t,i)=>{
-      const td=document.createElement("td"); td.textContent=t; if(i>0) td.className="r num"; tr.appendChild(td);
+    const t1=document.createElement("td"); const w=document.createElement("div"); w.className="who";
+    const av=document.createElement("span"); av.className="av"; av.textContent=iniciais(x.nome);
+    const nm=document.createElement("span"); nm.textContent=x.nome;
+    w.appendChild(av); w.appendChild(nm); t1.appendChild(w); tr.appendChild(t1);
+    [brl(x.valor), pct(Number(x.valor)/TOTAL*100)].forEach(t=>{
+      const td=document.createElement("td"); td.textContent=t; td.className="r num"; tr.appendChild(td);
     });
     rows.appendChild(tr);
   });
@@ -319,8 +462,10 @@ $("go").onclick=()=>{
   renderJogos(vals);
   const c={4:0,5:0,6:0};
   JOGOS.forEach(g=>{ const h=g.filter(n=>vals.includes(n)).length; if(h>=4) c[h]++; });
-  out.className="";
-  out.textContent=(c[6]+c[5]+c[4]===0)?"Nenhum jogo fez quadra ou mais.":"Sena: "+c[6]+" · Quina: "+c[5]+" · Quadra: "+c[4];
+  const total=c[6]+c[5]+c[4];
+  out.className = total ? "ok" : "";
+  out.textContent = total===0 ? "Nenhum jogo fez quadra ou mais desta vez. Foi uma boa torcida!" : "Uhul! Sena: "+c[6]+" · Quina: "+c[5]+" · Quadra: "+c[4];
+  if(c[6]||c[5]) celebrar(6); else if(c[4]) celebrar(2);
   gamesEl.scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("clr").onclick=()=>{ [...drawEl.children].forEach(i=>i.value=""); out.textContent=""; renderJogos(null); };

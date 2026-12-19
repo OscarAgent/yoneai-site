@@ -152,7 +152,7 @@ details summary{cursor:pointer;font-weight:700}
       <p class="kicker">🍀 Mega da Virada 2026</p>
       <h1>Bolão da Virada</h1>
       <p class="hello" id="hello"></p>
-      <p class="sub">166 jogos de 6 números, R$ 6,00 cada, organizados pelo Oscar, mais 1 jogo extra de bônus (o nº 167), por conta do Oscar.</p>
+      <p class="sub">167 jogos de 6 números, R$ 6,00 cada, organizados pelo Oscar. Total com a taxa da maquininha: R$ 1.012,76.</p>
     </div>
     <button class="btn sec small" id="sair" type="button">Sair</button>
   </header>
@@ -210,12 +210,12 @@ details summary{cursor:pointer;font-weight:700}
   <section class="card">
     <h2>Como funciona</h2>
     <ul class="rules">
-      <li><span class="ic">🎟️</span><span>Os 166 jogos serão apostados em uma lotérica, no CPF do Oscar. Os números foram gerados por programa, sem nenhum par de jogos com 5 números iguais, para espalhar bem as chances.</span></li>
-      <li><span class="ic">🤝</span><span>Cada pessoa ou casal entra com o valor que quiser, até fechar R$ 996,00.</span></li>
+      <li><span class="ic">🎟️</span><span>Os 167 jogos foram apostados em uma lotérica, no CPF do Oscar. Os números foram gerados por programa, sem nenhum par de jogos com 5 números iguais, para espalhar bem as chances.</span></li>
+      <li><span class="ic">🤝</span><span>Cada pessoa ou casal entra com o valor que quiser, até fechar R$ 1.012,76 (167 jogos de R$ 6,00 + R$ 10,76 de taxa da maquininha).</span></li>
       <li><span class="ic">💸</span><span>Se houver prêmio, o valor líquido (já sem imposto) é repassado por Pix, na proporção da participação de cada um.</span></li>
       <li><span class="ic">🏆</span><span>Na Mega da Virada o prêmio da sena não acumula: se ninguém acertar, ele é dividido entre quem acertou a quina.</span></li>
     </ul>
-    <h2 style="margin-top:22px">Nossas chances com os 166 jogos</h2>
+    <h2 style="margin-top:22px">Nossas chances com os 167 jogos</h2>
     <div class="prob">
       <b>Sena (prêmio principal)</b><span class="num">cerca de 1 em 300 mil</span>
       <b>Quina ou mais</b><span class="num">cerca de 1 em 930</span>
@@ -236,7 +236,7 @@ details summary{cursor:pointer;font-weight:700}
   </section>
 
   <section class="card">
-    <h2>Os 166 jogos + 1 extra</h2>
+    <h2>Os 167 jogos</h2>
     <div class="games" id="games"></div>
   </section>
 
@@ -264,7 +264,7 @@ const $ = id => document.getElementById(id);
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const pct = v => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const pad = n => String(n).padStart(2,"0");
-let JOGOS = [], TOTAL = 996, loading = false, celebrou = false;
+let JOGOS = [], TOTAL = 1012.76, loading = false, celebrou = false;
 
 /* ---------- fogos de artificio ---------- */
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -383,7 +383,7 @@ function renderResumo(parts, uid){
   $("bar").setAttribute("aria-valuenow", p.toFixed(1));
   $("barPct").textContent = pct(p)+" arrecadado";
   $("barMeta").textContent = "meta: "+brl(TOTAL);
-  $("barMsg").textContent = soma>=TOTAL ? "Meta batida! Todos os 166 jogos garantidos. 🎉" : "Cada participação ajuda a fechar os 166 jogos. Vamos juntos!";
+  $("barMsg").textContent = soma>=TOTAL ? "Meta batida! Todos os 167 jogos garantidos. 🎉" : "Cada participação ajuda a fechar os 167 jogos. Vamos juntos!";
   const rows = $("rows"); rows.innerHTML = "";
   if(!pagos.length){ const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=3; td.textContent="Nenhum pagamento confirmado ainda."; tr.appendChild(td); rows.appendChild(tr); }
   pagos.forEach(x=>{
